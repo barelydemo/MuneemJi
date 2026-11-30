@@ -1,0 +1,8 @@
+sie-sdk
+pydantic>=2
+python-dotenv
+pytest
+numpy
+fastapi
+uvicorn
+python-multipart

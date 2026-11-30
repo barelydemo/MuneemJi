@@ -1,0 +1,71 @@
+# Phases
+
+Team: Sagar (code), Shreya (data, cases, rules, eval script, README research).
+Dates: Day 1 = 30 Nov. Deadline = 7 Dec.
+Current phase: PHASE 0
+
+Rule: do not start a phase until the previous phase's exit criteria are ticked.
+
+## PHASE 0: Setup and contract (30 Nov)
+Owner: both
+- [ ] Repo skeleton created (this setup)
+- [ ] docs/CONTRACT.md reviewed by both and agreed
+- [ ] Shreya has received the project PDF and her first 3 tasks
+- [ ] SIE account created, API key stored in .env (never committed)
+Exit: both agree on CONTRACT.md; API key works.
+
+## PHASE 1: SIE smoke tests (30 Nov - 1 Dec)
+Owner: Sagar
+- [ ] Hindi voice note transcribed. Record quality in docs/SIE_NOTES.md
+- [ ] Handwritten chit photo read (OCR or image understanding)
+- [ ] PDF converted to text
+- [ ] Structured extraction works on a sample order
+- [ ] Embeddings + reranking work on a sample catalogue
+- [ ] Guard model works on a sample message
+Exit: every item above has a result and exact model names/request format in SIE_NOTES.md. If Hindi voice is poor, decide the fallback (Hinglish text + English voice) and write the decision in WORKLOG.
+
+## PHASE 2: Ingest + extract (1 - 2 Dec)
+Owner: Sagar (data from Shreya in parallel)
+- [ ] ingest.py: voice, photo, PDF, text all become plain text
+- [ ] extract.py: plain text becomes typed order fields (items, qty, date, amount)
+- [ ] Tests on at least 4 sample inputs
+Exit: all four input formats produce a valid extraction object.
+
+## PHASE 3: Match (2 - 3 Dec)
+Owner: Sagar
+- [ ] match.py: raw item text to catalogue item_code with confidence
+- [ ] Three outcomes work: matched, ambiguous (ask), not_found (say so)
+- [ ] Messy case "Maggi 12 wala box" matches correctly
+Exit: matching tests pass on Shreya's catalogue; thresholds recorded in DESIGN.md.
+
+## PHASE 4: Decide (3 Dec)
+Owner: Sagar (rules from Shreya's data/rules.md)
+- [ ] decide.py implements rules: stock, credit limit, pending invoices
+- [ ] Outputs accept / partial / hold / out_of_stock with a plain-language reason
+Exit: decide tests pass for accept, partial, hold.
+
+## PHASE 5: Reply, guard, approval (3 - 4 Dec)
+Owner: Sagar
+- [ ] reply.py writes message in buyer's language
+- [ ] Guard check runs on every message before sending
+- [ ] needs_approval is set whenever money is committed; approval step exists
+Exit: a held order never sends a commitment message; a guarded message is blocked in a test.
+
+## PHASE 6: Integration + eval (4 - 5 Dec)
+Owner: both
+- [ ] Pipeline runs end to end on all 5 demo cases
+- [ ] Shreya's eval script compares output JSON to expected JSON and prints a score
+- [ ] Failures fixed or documented honestly
+Exit: eval score recorded in WORKLOG.
+
+## PHASE 7: UI + demo (5 - 6 Dec)
+Owner: Sagar
+- [ ] Simple UI: upload input, show decision, JSON, message, Approve button
+- [ ] Demo script written (Shreya)
+Exit: full demo can be run from scratch in under 5 minutes.
+
+## PHASE 8: Buffer and submit (6 - 7 Dec)
+Owner: both
+- [ ] No new features. Bug fixes only.
+- [ ] README complete (closest existing product, run instructions)
+- [ ] Submitted before the deadline
