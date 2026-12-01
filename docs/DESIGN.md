@@ -5,6 +5,7 @@ An order arrives in any format, the agent turns it into structured data, matches
 
 ## Pipeline
 1. ingest: voice, photo, PDF, text become plain text (SIE speech, OCR/document models).
+   PDF = text layer first (pypdf); OCR fallback for scanned PDFs later, only if time.
 2. extract: plain text becomes typed fields (SIE structured extraction).
 3. match: raw item text to catalogue item_code, with confidence (SIE embeddings, then reranker).
 4. decide: apply rules using stock, credit limit, pending invoices, payment history.
@@ -12,6 +13,11 @@ An order arrives in any format, the agent turns it into structured data, matches
 6. guard: check the message before sending (SIE guard).
 7. approval: if money is committed, wait for human approval.
 8. output: message + JSON record following docs/CONTRACT.md.
+
+## Model roles
+- SIE: voice (openai/whisper-large-v3-turbo), OCR (lightonai/LightOnOCR-3-4B), extraction (Qwen/Qwen3.8-27B-FP8), matching (BAAI/bge-m3 + Qwen/Qwen3-Reranker-0.6B), guard (Qwen/Qwen3Guard-Gen-4B).
+- Groq LLM: reply writing and decision explanation; extraction fallback only. Exact Groq model for these roles: TODO (only openai/gpt-oss-20b has been tested so far, for extraction comparison: 6/8).
+- PDF text layer: pypdf (local library, not a model).
 
 ## Modules (all in agent/)
 - schema.py: Pydantic models, the single source of truth for the JSON format
@@ -29,7 +35,9 @@ CORS allows http://localhost:3000 (the Next.js UI in web/).
 - matched: confidence at or above the high threshold, safe to use
 - ambiguous: more than one plausible item, or confidence in the middle band, the agent asks the buyer
 - not_found: nothing close enough, the agent says so and never picks one
-Initial thresholds (PROPOSED, to be tuned on Shreya's data in Phase 3): high = 0.85, low = 0.50. Record the final numbers here.
+Match rule: an item is "matched" only if BOTH (1) the top-1 score is at or above the high threshold AND (2) the gap between the top-1 and top-2 scores is at least the minimum gap. If either fails, the item is "ambiguous" and the agent asks the buyer. Below the low threshold it is "not_found".
+Why the gap rule: in the Phase 1 smoke test the look-alike "Maggi 4 pack" scored 0.922 on the reranker for the query "मैंगी बारावाला बॉक्स" (correct item 0.999), so an absolute threshold alone would let a look-alike pass.
+Initial thresholds (PROPOSED, not final): high = 0.85, low = 0.50, minimum gap = TBD. Both the high threshold and the minimum gap are to be calibrated on Shreya's labelled queries in Phase 3. Record the final numbers here.
 
 ## Decision logic (rules come from data/rules.md written by Shreya)
 1. If the customer is over the credit limit or has too many pending invoices: HOLD.

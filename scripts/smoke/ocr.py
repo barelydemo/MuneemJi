@@ -22,24 +22,28 @@ def make_client() -> SIEClient:
     return SIEClient(api_key=api_key)
 
 
-def read_image(path_arg: str) -> bytes:
+def image_input(path_arg: str) -> dict | str:
+    """jpeg: send bytes as the SIE OCR docs show. png: pass the path; the SDK converts images to JPEG for transport."""
     path = Path(path_arg)
     if not path.is_file():
         sys.exit(f"ERROR: image file not found: {path}")
-    if path.suffix.lower() not in {".jpg", ".jpeg"}:
-        sys.exit("ERROR: use a .jpg/.jpeg image (SIE OCR docs send jpeg bytes).")
-    return path.read_bytes()
+    suffix = path.suffix.lower()
+    if suffix in {".jpg", ".jpeg"}:
+        return {"data": path.read_bytes(), "format": "jpeg"}
+    if suffix == ".png":
+        return str(path)
+    sys.exit("ERROR: use a .jpg, .jpeg or .png image.")
 
 
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")  # Windows console default cannot print Devanagari
     if len(sys.argv) not in (2, 3):
-        sys.exit("Usage: python scripts/smoke/ocr.py <image.jpg> [model_id]")
-    data = read_image(sys.argv[1])
+        sys.exit("Usage: python scripts/smoke/ocr.py <image.jpg|.png> [model_id]")
+    image = image_input(sys.argv[1])
     model = sys.argv[2] if len(sys.argv) == 3 else DEFAULT_MODEL
     client = make_client()
     try:
-        result = client.extract(model, Item(images=[{"data": data, "format": "jpeg"}]))
+        result = client.extract(model, Item(images=[image]))
     except SIEError as err:
         sys.exit(f"ERROR: SIE call failed ({type(err).__name__}): {err}")
     finally:

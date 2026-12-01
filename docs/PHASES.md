@@ -8,7 +8,7 @@ Rule: do not start a phase until the previous phase's exit criteria are ticked.
 
 ## PHASE 0: Setup and contract (30 Nov)
 Owner: both
-- [ ] Repo skeleton created (this setup)
+- [x] Repo skeleton created (this setup)
 - [ ] docs/CONTRACT.md reviewed by both and agreed
 - [ ] Shreya has received the project PDF and her first 3 tasks
 - [ ] SIE account created, API key stored in .env (never committed)
@@ -17,9 +17,9 @@ Exit: both agree on CONTRACT.md; API key works.
 ## PHASE 1: SIE smoke tests (30 Nov - 1 Dec)
 Owner: Sagar
 - [x] Hindi voice note transcribed. Record quality in docs/SIE_NOTES.md
-- [ ] Handwritten chit photo read (OCR or image understanding)
-- [ ] PDF converted to text
-- [ ] Structured extraction works on a sample order
+- [x] Handwritten chit photo read (OCR or image understanding)
+- [x] PDF converted to text
+- [x] Structured extraction works on a sample order
 - [x] Embeddings + reranking work on a sample catalogue
 - [x] Guard model works on a sample message
 Exit: every item above has a result and exact model names/request format in SIE_NOTES.md. If Hindi voice is poor, decide the fallback (Hinglish text + English voice) and write the decision in WORKLOG.
