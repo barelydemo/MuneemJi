@@ -36,7 +36,7 @@ Append one entry to docs/WORKLOG.md using the format at the top of that file. Ne
 - Do not invent SIE function names, model names, or endpoints. Check the installed sie-sdk package, the Superlinked cookbook, or docs/SIE_NOTES.md. If you cannot verify, stop and ask me.
 
 ## Code style
-- Python 3.11, type hints, Pydantic models for all structured data, small single-purpose functions.
+- Python 3.12, type hints, Pydantic models for all structured data, small single-purpose functions.
 - Code and comments in English. Talk to me in simple Hinglish (Roman script), short and clear.
 - Keep it simple. No LangChain, no heavy frameworks, no vector database (use in-memory numpy). No new dependency without asking me.
 - Every module gets at least one pytest test using the sample cases.

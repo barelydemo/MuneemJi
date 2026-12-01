@@ -2,7 +2,7 @@
 
 Team: Sagar (code), Shreya (data, cases, rules, eval script, README research).
 Dates: Day 1 = 30 Nov. Deadline = 7 Dec.
-Current phase: PHASE 0
+Current phase: PHASE 1
 
 Rule: do not start a phase until the previous phase's exit criteria are ticked.
 
@@ -16,12 +16,12 @@ Exit: both agree on CONTRACT.md; API key works.
 
 ## PHASE 1: SIE smoke tests (30 Nov - 1 Dec)
 Owner: Sagar
-- [ ] Hindi voice note transcribed. Record quality in docs/SIE_NOTES.md
+- [x] Hindi voice note transcribed. Record quality in docs/SIE_NOTES.md
 - [ ] Handwritten chit photo read (OCR or image understanding)
 - [ ] PDF converted to text
 - [ ] Structured extraction works on a sample order
-- [ ] Embeddings + reranking work on a sample catalogue
-- [ ] Guard model works on a sample message
+- [x] Embeddings + reranking work on a sample catalogue
+- [x] Guard model works on a sample message
 Exit: every item above has a result and exact model names/request format in SIE_NOTES.md. If Hindi voice is poor, decide the fallback (Hinglish text + English voice) and write the decision in WORKLOG.
 
 ## PHASE 2: Ingest + extract (1 - 2 Dec)
@@ -60,6 +60,7 @@ Exit: eval score recorded in WORKLOG.
 
 ## PHASE 7: UI + demo (5 - 6 Dec)
 Owner: Sagar
+UI lives in web/ (Next.js), backend in api/ (FastAPI). UI work starts only after Phase 6.
 - [ ] Simple UI: upload input, show decision, JSON, message, Approve button
 - [ ] Demo script written (Shreya)
 Exit: full demo can be run from scratch in under 5 minutes.

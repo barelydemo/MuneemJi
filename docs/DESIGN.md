@@ -18,6 +18,13 @@ An order arrives in any format, the agent turns it into structured data, matches
 - ingest.py, extract.py, match.py, decide.py, reply.py: one per pipeline step
 - A pipeline runner and app/UI come later (Phase 6 and 7)
 
+## API (api/main.py, FastAPI, port 8000)
+CORS allows http://localhost:3000 (the Next.js UI in web/).
+- GET /health: returns {"status": "ok"}
+- POST /process: multipart form with customer_id (required), file (optional), text (optional). Returns 501 for now; will return an agent.schema.CaseResult.
+- POST /approve/{case_id}: human approval of a case. Returns 501 for now.
+- GET /cases: list of processed cases. Returns [] for now.
+
 ## Match outcomes
 - matched: confidence at or above the high threshold, safe to use
 - ambiguous: more than one plausible item, or confidence in the middle band, the agent asks the buyer
