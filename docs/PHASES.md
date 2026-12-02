@@ -2,7 +2,7 @@
 
 Team: Sagar (code), Shreya (data, cases, rules, eval script, README research).
 Dates: Day 1 = 30 Nov. Deadline = 7 Dec.
-Current phase: PHASE 1
+Current phase: PHASE 2
 
 Rule: do not start a phase until the previous phase's exit criteria are ticked.
 
@@ -26,9 +26,9 @@ Exit: every item above has a result and exact model names/request format in SIE_
 
 ## PHASE 2: Ingest + extract (1 - 2 Dec)
 Owner: Sagar (data from Shreya in parallel)
-- [ ] ingest.py: voice, photo, PDF, text all become plain text
+- [x] ingest.py: voice, photo, PDF, text all become plain text
 - [ ] extract.py: plain text becomes typed order fields (items, qty, date, amount)
-- [ ] Tests on at least 4 sample inputs
+- [x] Tests on at least 4 sample inputs
 Exit: all four input formats produce a valid extraction object.
 
 ## PHASE 3: Match (2 - 3 Dec)

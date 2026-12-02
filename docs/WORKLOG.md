@@ -123,3 +123,15 @@ Entry format:
   - "sk-sie" search (excluding root .env, .venv, node_modules, .next): see reply; checked after Sagar's fix.
 - Issues: CLAUDE.md has no own rule about data services (it imports AGENTS.md), so it was not changed; the AGENTS.md rule applies through the import. extract_groq.py reads LLM_API_KEY or GROQ_API_KEY, so it still works after the .env.example rename. Extraction tested on 4 inputs only.
 - Next: Sagar verifies web/.env.local is clean and runs the git checks; then decide PHASE 0 items and start PHASE 2.
+
+## 2026-12-01 | Claude | PHASE 2
+- Done: Current phase set to PHASE 2 (approved by Sagar). Implemented agent/config.py (model IDs, make_client, SIE_BASE_URL optional, 600 s read timeout), agent/sie_utils.py (retry only on SIEConnectionError = DNS/connection/timeout, 3 attempts, 1 s/2 s backoff; optional disk cache when SIE_CACHE=1 in .cache/sie/, errors never cached), agent/ingest.py (ingest(), IngestResult, detect_format, guess_language HEURISTIC, NeedsOcrFallback, html_table_to_text), agent/extract.py (extract_order / extract_order_timed, json_schema on Qwen/Qwen3.8-27B-FP8, one retry on invalid output, ExtractionError), agent/schema.py (+ExtractedItem, +ExtractedOrder, internal), scripts/dev/ingest_extract.py, tests/test_phase2_offline.py, tests/test_live_phase2.py. No Groq, no new dependency.
+- Files: agent/config.py, agent/sie_utils.py, agent/ingest.py, agent/extract.py, agent/schema.py, scripts/dev/ingest_extract.py, tests/test_phase2_offline.py, tests/test_live_phase2.py, docs/PHASES.md, docs/SIE_NOTES.md
+- Result:
+  - Offline: "22 passed, 4 skipped" (4 skipped = live tests). Fake SIE responses labelled MOCK.
+  - Live run 1: 1 passed (pdf), 3 failed with UnicodeEncodeError in the test's print (Windows cp1252; test bug). Also seen: OCR rows joined by literal "\r\n" characters -> fixed in html_table_to_text (+ MOCK test).
+  - Live retry 1: 3 passed, 1 failed: input a gave "आशीर्वाद आटा 5 kg" qty 1 (my pack-size prompt line over-applied). Prompt changed: weight is pack size only when a separate count exists; raw_text must not be translated.
+  - Live retry 2 (final): "4 passed in 24.29s". a: 2 box / 5 kg / 3 packet / 2 लीटर; b: मैंगी बारावाला बॉक्स 2 box, आटा पांच किलो 1; c: qty 2,3,1,2,5 (OCR text: मैगी 12 बाला पिसबी, आटा 5 किलो, Poodle-6 बड़ा पैक, fortune देन 1 L, मैगी 4 Pack); d: 6 box, 10 bag (Aashirvaad atta 5 kg), 4 carton, 12 pouch, 5 bag.
+  - Ticked PHASE 2: ingest box, tests box. NOT ticked: extract box (it names date and amount; neither is extracted).
+- Issues: extract box wording needs date/amount or a scope change (Sagar decides). Units not normalised ("लीटर"). OCR text not deterministic and misreads Parle-G; matching must recover it. Disk cache (SIE_CACHE=1) was NOT exercised live. Prompt was tuned during this run against the same 4 test inputs, so the 4/4 is optimistic; needs fresh inputs from Shreya. Final-run latencies not captured.
+- Next: Sagar adds .cache/ to .gitignore; decide date/amount scope; Shreya's catalogue for PHASE 3.

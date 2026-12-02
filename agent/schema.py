@@ -28,3 +28,14 @@ class CaseResult(BaseModel):
     input_language: Optional[str] = None
     reply_message: Optional[str] = None
     guard_passed: Optional[bool] = None
+
+
+# Internal models for the extract step (Phase 2). NOT part of docs/CONTRACT.md.
+class ExtractedItem(BaseModel):
+    raw_text: str
+    qty: float
+    unit: Optional[str] = None
+
+
+class ExtractedOrder(BaseModel):
+    items: List[ExtractedItem]

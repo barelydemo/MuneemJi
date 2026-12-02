@@ -28,7 +28,16 @@ Purpose: so no one guesses SIE details. Add only what you have actually seen wor
 - `client.score(model, query, items)` returns ScoreResult with `scores`: list of {item_id, score, rank}, sorted best first (rank 0 = best).
 - Audio input: `Item(audio={"data": bytes, "format": "mp4"})` (AudioInput also has an optional `sample_rate`).
 
+## Latency (agent/ pipeline, live runs 2026-12-01, elapsed_ms per step)
+- Voice, openai/whisper-large-v3-turbo, 8 s Hindi mp4: 9547 ms (run 1), 5289 ms (run 2).
+- OCR, lightonai/LightOnOCR-3-4B, chit.png: 140888 ms (run 1, cold start), 5399 ms (run 2, warm).
+- PDF, pypdf text layer (local): 58-64 ms.
+- Extraction, Qwen/Qwen3.8-27B-FP8: 2591-4747 ms per order (4 inputs, runs 1-2).
+- Latencies of the final passing run were not captured (output filter dropped those lines).
+
 ## Limits, errors, gotchas
+- LightOnOCR-3-4B output is NOT deterministic: same chit.png gave 'बाला सोबी' / 'बाला पिसबी' and 'Poodle-6' / 'Pavle-6' / 'Parde-G' on different runs. Quantities stayed correct.
+- LightOnOCR-3-4B once separated table rows with the literal characters backslash-r backslash-n instead of real newlines; agent/ingest.py converts them.
 - sie-sdk >= 0.3.4 needs Python 3.12+ (install failed on 3.11).
 - `client.list_models()` works with the Serverless key: 54 models on 2026-12-01. Check it before using a new model ID.
 - BAAI/bge-reranker-v2-m3 is NOT on Serverless: RequestError "Model 'BAAI/bge-reranker-v2-m3' not found". Rerankers available: Qwen/Qwen3-Reranker-0.6B, Qwen/Qwen3-Reranker-4B, tencent/R3-rerank-0.6b, Qwen/Qwen3-VL-Reranker-2B.
