@@ -1,0 +1,20 @@
+{
+  "case_id": "c02",
+  "customer_id": "C001",
+  "input_format": "voice",
+  "input_language": "hi",
+  "items": [
+    {
+      "raw_text": "मैगी बारह वाला बॉक्स दो",
+      "item_code": "MAG-12",
+      "qty": 2,
+      "match_confidence": 0.95,
+      "match_status": "matched"
+    }
+  ],
+  "decision": "accept",
+  "reason": "Maggi 12-pack is identified and sufficient stock is available; customer account is clear.",
+  "reply_language": "hi",
+  "needs_approval": true,
+  "guard_passed": true
+}

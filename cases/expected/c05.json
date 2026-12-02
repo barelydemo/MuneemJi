@@ -1,0 +1,20 @@
+{
+  "case_id": "c05",
+  "customer_id": "C001",
+  "input_format": "text",
+  "input_language": "en",
+  "items": [
+    {
+      "raw_text": "50 boxes of Maggi Noodles 12-pack",
+      "item_code": "MAG-12",
+      "qty": 50,
+      "match_confidence": 0.99,
+      "match_status": "matched"
+    }
+  ],
+  "decision": "partial",
+  "reason": "Only 30 boxes are currently in stock; 20 boxes cannot be supplied from available stock.",
+  "reply_language": "en",
+  "needs_approval": true,
+  "guard_passed": true
+}
