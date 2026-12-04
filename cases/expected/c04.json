@@ -1,0 +1,27 @@
+{
+  "case_id": "c04",
+  "customer_id": "C002",
+  "input_format": "pdf",
+  "input_language": "en",
+  "items": [
+    {
+      "raw_text": "Parle-G Biscuits 100g",
+      "item_code": "PAR-100",
+      "qty": 10,
+      "match_confidence": 0.99,
+      "match_status": "matched"
+    },
+    {
+      "raw_text": "Tata Salt 1kg",
+      "item_code": "TAT-01",
+      "qty": 5,
+      "match_confidence": 0.99,
+      "match_status": "matched"
+    }
+  ],
+  "decision": "hold",
+  "reason": "Customer has 3 pending invoices; order requires review before it can proceed.",
+  "reply_language": "en",
+  "needs_approval": false,
+  "guard_passed": true
+}

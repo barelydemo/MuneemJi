@@ -1,0 +1,27 @@
+{
+  "case_id": "c01",
+  "customer_id": "C001",
+  "input_format": "text",
+  "input_language": "hinglish",
+  "items": [
+    {
+      "raw_text": "2 box Maggi 12 wala",
+      "item_code": "MAG-12",
+      "qty": 2,
+      "match_confidence": 0.96,
+      "match_status": "matched"
+    },
+    {
+      "raw_text": "3 Coke chhota bottle",
+      "item_code": "COL-250",
+      "qty": 3,
+      "match_confidence": 0.94,
+      "match_status": "matched"
+    }
+  ],
+  "decision": "accept",
+  "reason": "Customer has no outstanding balance or pending invoices; requested stock is available.",
+  "reply_language": "hi",
+  "needs_approval": true,
+  "guard_passed": true
+}

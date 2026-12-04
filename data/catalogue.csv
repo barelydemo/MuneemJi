@@ -1,0 +1,31 @@
+item_code,name_en,name_hi,aliases,price,stock
+MAG-12,Maggi Noodles 12-pack box,मैगी नूडल्स 12 पैक बॉक्स,Maggi 12 wala box|Maggi masala 12 pack|maggi 12 pack|मैगी बारह वाला बॉक्स|मैगी 12 पैक,144,30
+MAG-04,Maggi Noodles 4-pack,मैगी नूडल्स 4 पैक,Maggi 4 wala|Maggi chaar pack|maggi small pack|मैगी चार वाला|मैगी 4 पैक,56,80
+MAG-70,Maggi Noodles 70g single,मैगी नूडल्स 70 ग्राम,Maggi 70 gram|Maggi single|Maggie 70g|मैगी सत्तर ग्राम|मैगी छोटा पैकेट,14,120
+PAR-100,Parle-G Biscuits 100g,पारले-जी बिस्कुट 100 ग्राम,Parle G small|Parle biscuit 100g|Parle ji|पारले जी छोटा|पारले बिस्कुट 100 ग्राम,10,100
+PAR-250,Parle-G Biscuits 250g,पारले-जी बिस्कुट 250 ग्राम,Parle G big|Parle biscuit 250g|Parle ji 250|पारले जी बड़ा|पारले 250 ग्राम,25,60
+BRI-100,Britannia Good Day 100g,ब्रिटानिया गुड डे 100 ग्राम,Good Day small|Britannia biscuit 100g|गुड डे छोटा पैकेट|ब्रिटानिया 100 ग्राम,20,75
+BRI-200,Britannia Good Day 200g,ब्रिटानिया गुड डे 200 ग्राम,Good Day big|Good Day 200 gram|गुड डे बड़ा पैकेट|ब्रिटानिया 200 ग्राम,40,45
+ATW-05,Aashirvaad Atta 5kg,आशीर्वाद आटा 5 किलो,Aashirvaad 5 kilo|Aashirwad atta 5kg|Aashirvaad flour|आशीर्वाद आटा पांच किलो|आशीर्वाद 5 किलो,260,25
+PAT-05,Pillsbury Atta 5kg,पिल्सबरी आटा 5 किलो,Pillsbury 5 kilo|Pillsbury flour 5kg|Pilsbury atta|पिल्सबरी आटा पांच किलो|पिल्सबरी 5 किलो,245,20
+FOR-10,Fortune Atta 10kg,फॉर्च्यून आटा 10 किलो,Fortune 10 kilo atta|Fortune flour 10kg|फॉर्च्यून आटा दस किलो|फॉर्च्यून 10 किलो,480,18
+TAT-01,Tata Salt 1kg,टाटा नमक 1 किलो,Tata namak|Tata salt one kilo|टाटा नमक एक किलो|टाटा 1 किलो,28,90
+AAN-01,Aashirvaad Salt 1kg,आशीर्वाद नमक 1 किलो,Aashirvaad namak|Aashirwad salt|आशीर्वाद नमक एक किलो|आशीर्वाद 1 किलो,25,55
+FOR-01,Fortune Sunflower Oil 1L,फॉर्च्यून सूरजमुखी तेल 1 लीटर,Fortune oil 1 litre|Fortune sunflower tel|फॉर्च्यून तेल एक लीटर|फॉर्च्यून 1 लीटर,145,40
+FOR-05,Fortune Sunflower Oil 5L,फॉर्च्यून सूरजमुखी तेल 5 लीटर,Fortune oil 5 litre|Fortune 5L tin|फॉर्च्यून तेल पांच लीटर|फॉर्च्यून 5 लीटर,710,15
+RGL-01,Raghu Gold Refined Oil 1L,रघु गोल्ड रिफाइंड तेल 1 लीटर,Raghu Gold oil|Raghu refined 1 litre|रघु गोल्ड तेल|रघु गोल्ड एक लीटर,138,35
+COL-250,Coca-Cola 250ml bottle,कोका-कोला 250 मिलीलीटर बोतल,Coke chhota bottle|Coca Cola 250 ml|Coke 250|कोक छोटी बोतल|कोका कोला 250 मिली,20,100
+COL-750,Coca-Cola 750ml bottle,कोका-कोला 750 मिलीलीटर बोतल,Coke big bottle|Coca Cola 750 ml|Coke 750|कोक बड़ी बोतल|कोका कोला 750 मिली,45,50
+PEP-250,Pepsi 250ml bottle,पेप्सी 250 मिलीलीटर बोतल,Pepsi small|Pepsi 250 ml|पेप्सी छोटी बोतल|पेप्सी 250 मिली,20,85
+LIM-250,Limca 250ml bottle,लिम्का 250 मिलीलीटर बोतल,Limca small|Limca 250 ml|लिम्का छोटी बोतल|लिम्का 250 मिली,20,40
+AMU-200,Amul Taaza Milk 200ml,अमूल ताज़ा दूध 200 मिलीलीटर,Amul milk small|Amul Taaza 200ml|अमूल दूध छोटा|अमूल ताज़ा 200 मिली,14,60
+RED-250,Red Label Tea 250g,रेड लेबल चाय 250 ग्राम,Red Label 250 gram|Brooke Bond tea 250g|रेड लेबल ढाई सौ ग्राम|रेड लेबल 250 ग्राम,125,28
+TAJ-250,Taj Mahal Tea 250g,ताज महल चाय 250 ग्राम,Taj tea 250g|Taj Mahal 250 gram|ताज चाय 250 ग्राम|ताज महल ढाई सौ ग्राम,160,22
+SUN-100,Sundrop Peanut Butter 100g,सनड्रॉप पीनट बटर 100 ग्राम,Sundrop peanut butter small|Sundrop 100g|सनड्रॉप पीनट बटर छोटा|सनड्रॉप 100 ग्राम,55,16
+DET-500,Dettol Soap 500g multipack,डेटॉल साबुन 500 ग्राम मल्टीपैक,Dettol soap pack|Dettol 500 gram|डेटॉल साबुन पैक|डेटॉल 500 ग्राम,95,32
+LUX-100,Lux Soap 100g,लक्स साबुन 100 ग्राम,Lux bar|Lux 100 gram soap|लक्स साबुन|लक्स 100 ग्राम,32,70
+SUR-500,Surf Excel Detergent 500g,सर्फ एक्सेल डिटर्जेंट 500 ग्राम,Surf Excel half kilo|Surf powder 500g|सर्फ एक्सेल आधा किलो|सर्फ 500 ग्राम,85,24
+TID-500,Tide Detergent 500g,टाइड डिटर्जेंट 500 ग्राम,Tide powder 500g|Tide half kilo|टाइड पाउडर आधा किलो|टाइड 500 ग्राम,78,38
+KUR-100,Kurkure Masala Munch 100g,कुरकुरे मसाला मंच 100 ग्राम,Kurkure 100 gram|Masala Munch packet|कुरकुरे 100 ग्राम|मसाला मंच पैकेट,20,65
+LAYS-50,Lay's Classic Salted 50g,लेज़ क्लासिक सॉल्टेड 50 ग्राम,Lays yellow packet|Lays 50 gram|लेज़ पीला पैकेट|लेज़ 50 ग्राम,20,48
+DAL-01,Tata Sampann Toor Dal 1kg,टाटा संपन्न अरहर दाल 1 किलो,Tata toor dal|Tata arhar 1 kilo|टाटा अरहर दाल एक किलो|टाटा तूर दाल 1 किलो,165,0
