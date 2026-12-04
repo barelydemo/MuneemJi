@@ -1,0 +1,39 @@
+{
+  "case_id": "c04",
+  "customer_id": "C002",
+  "input_format": "pdf",
+  "input_language": "en",
+  "items": [
+    {
+      "raw_text": "Parle-G Biscuits 100g",
+      "item_code": "PAR-100",
+      "qty": 10.0,
+      "match_confidence": 1.0,
+      "match_status": "matched"
+    },
+    {
+      "raw_text": "Tata Salt 1kg",
+      "item_code": "TAT-01",
+      "qty": 5.0,
+      "match_confidence": 1.0,
+      "match_status": "matched"
+    }
+  ],
+  "decision": "hold",
+  "reason": "On hold for review: C002 has 3 pending invoices (hold at 3 or more); C002 was late on 2 of the last 4 payments (hold at 2 or more).",
+  "reply_language": "en",
+  "needs_approval": false,
+  "reply_message": "Your order is currently on hold because your account requires a payment/invoice review. Please contact our team for assistance. The order has not been confirmed.",
+  "guard_passed": true,
+  "order_value": 240.0,
+  "timings_ms": {
+    "ingest": 30,
+    "guard_in": 1056,
+    "extract": 1662,
+    "customer": 0,
+    "match": 17,
+    "decide": 0,
+    "reply": 421,
+    "total": 3237
+  }
+}

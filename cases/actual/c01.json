@@ -1,0 +1,39 @@
+{
+  "case_id": "c01",
+  "customer_id": "C001",
+  "input_format": "text",
+  "input_language": "en",
+  "items": [
+    {
+      "raw_text": "Maggi 12 wala",
+      "item_code": "MAG-12",
+      "qty": 2.0,
+      "match_confidence": 0.999915361404419,
+      "match_status": "matched"
+    },
+    {
+      "raw_text": "Coke chhota bottle",
+      "item_code": "COL-250",
+      "qty": 3.0,
+      "match_confidence": 1.0,
+      "match_status": "matched"
+    }
+  ],
+  "decision": "accept",
+  "reason": "All 2 item(s) in stock; order value 348 is within C001's available credit; no pending-invoice or payment-history hold.",
+  "reply_language": "en",
+  "needs_approval": true,
+  "reply_message": "We've received your order. It has been sent for review. We'll update you once it has been checked and approved.",
+  "guard_passed": true,
+  "order_value": 348.0,
+  "timings_ms": {
+    "ingest": 0,
+    "guard_in": 1415,
+    "extract": 1608,
+    "customer": 0,
+    "match": 4813,
+    "decide": 0,
+    "reply": 479,
+    "total": 8730
+  }
+}

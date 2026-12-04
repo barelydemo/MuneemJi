@@ -1,7 +1,7 @@
 customer_id,name,credit_limit,outstanding,pending_invoices,last_payments
-C001,Sharma General Stores,50000,0,0,paid on time last 5
-C002,Gupta Wholesale Mart,30000,18500,3,late on 2 of last 4 payments
-C003,Verma Provision Store,25000,23800,0,paid on time last 3
-C004,Patel Daily Needs,40000,12000,1,paid 5 days late last time
-C005,Khan Retail Supplies,20000,4500,0,paid on time last 4
-C006,Mehta Kirana Depot,35000,9000,2,one late payment in last 3
+C001,Sharma General Stores,50000,0,0,late 0/4
+C002,Gupta Wholesale Mart,30000,18500,3,late 2/4
+C003,Verma Provision Store,25000,23800,0,late 0/3
+C004,Patel Daily Needs,40000,12000,1,late 1/4
+C005,Khan Retail Supplies,20000,4500,0,late 0/4
+C006,Mehta Kirana Depot,35000,9000,2,late 1/3

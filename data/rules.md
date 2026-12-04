@@ -56,15 +56,17 @@ credit is 1,200. If the new order costs 1,500, place it on `hold`.
 ## 4. Payment history
 
 - Use `last_payments` as a risk signal alongside pending invoices and credit.
-- If the summary says the customer was late on **2 or more of the last 4
-  payments**, set the decision to `hold` for payment-history review.
+- `last_payments` has the format `late N/M`: N late payments out of the last M
+  (M is 3 or 4).
+- If N is **2 or more** (late on 2 or more of the last 4 payments), set the
+  decision to `hold` for payment-history review.
 - A single late payment does not automatically cause a hold; continue with the
   other checks.
 - If payment history is missing or unclear, do not invent a history. Flag it
   for human review rather than assuming the customer paid on time.
 
-**Example:** "late on 2 of last 4 payments" triggers `hold`. "paid 5 days late
-last time" alone does not trigger a hold.
+**Example:** `late 2/4` triggers `hold`. `late 1/4` or `late 1/3` alone does not
+trigger a hold.
 
 ## 5. Stock availability
 
@@ -87,20 +89,20 @@ Apply this rule after product identity and customer checks are clear.
 
 ## 6. Decision priority when more than one rule applies
 
-Use this order so the system does not make an unsafe commitment:
+Check in this order and stop at the first step that applies. The order gets
+one order-level `decision`.
 
-1. Unclear product or missing information: `ask`.
-2. Customer has 3 or more pending invoices: `hold`.
-3. Credit limit would be exceeded: `hold`.
-4. Repeated late payment history (2 or more of last 4): `hold`.
-5. No stock for a requested item: `out_of_stock`.
-6. Some, but not all, requested quantity is available: `partial`.
-7. All requested items and quantities pass the checks: `accept`.
+1. Any item is `ambiguous` or `not_found`: `ask`.
+2. Otherwise, any customer-level rule applies (rule 2 pending invoices, rule 3
+   credit limit, rule 4 payment history): `hold`.
+3. Otherwise, some item is short of stock (stock below the requested quantity,
+   including zero) but not every item is at zero stock: `partial`.
+4. Every requested item has zero stock: `out_of_stock`.
+5. Otherwise (all items matched, customer checks pass, full stock): `accept`.
 
-If a customer-level hold rule applies, it takes priority over stock outcomes.
-If different items have different stock outcomes, Sagar should confirm how the
-implementation represents mixed item-level outcomes before finalising the
-decision logic.
+Customer-level holds take priority over stock outcomes. A multi-item order
+where one item is available and another is completely out of stock is
+`partial` (step 3).
 
 ## 7. Human approval and money commitments
 

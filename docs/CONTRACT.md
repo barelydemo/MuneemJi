@@ -13,7 +13,7 @@ item_code, name_en, name_hi, aliases, price, stock
 Columns, in this order:
 customer_id, name, credit_limit, outstanding, pending_invoices, last_payments
 - pending_invoices is a number (count of unpaid invoices).
-- last_payments is a short text summary, for example: "paid on time last 3".
+- last_payments is exactly "late N/M": N late payments out of the last M payments, M is 3 or 4. Example: "late 2/4". "late 0/3" means all of the last 3 were on time.
 
 ## data/rules.md
 Plain-language business rules written by Shreya (credit, stock, approval). Claude implements these in decide.py.
@@ -28,13 +28,14 @@ Core fields (required):
 - items: list of objects, each with item_code (string or null), qty (number), match_confidence (number 0 to 1)
 - decision: one of "accept", "partial", "hold", "ask", "out_of_stock"
 - reason: string, plain language
-- reply_language: "hi" or "en" (add more codes if needed)
+- reply_language: one of "en", "hi", "hi-en"
+- reply_language mapping: reply_language = "hi" when input_language is "hi" or "hi-en"; "en" when input_language is "en".
 - needs_approval: true or false
 
 Extra fields (optional, additive):
 - customer_id: string
 - input_format: "text", "voice", "photo", "pdf"
-- input_language: language code
+- input_language: one of "en" (English), "hi" (Hindi in Devanagari), "hi-en" (Hinglish: Hindi in Roman script, often mixed with English). No other values.
 - items[].raw_text: what the buyer actually wrote or said
 - items[].match_status: "matched", "ambiguous", "not_found"
 - reply_message: the text sent to the buyer

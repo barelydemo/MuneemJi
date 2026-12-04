@@ -33,29 +33,29 @@ Exit: all four input formats produce a valid extraction object.
 
 ## PHASE 3: Match (2 - 3 Dec)
 Owner: Sagar
-- [ ] match.py: raw item text to catalogue item_code with confidence
-- [ ] Three outcomes work: matched, ambiguous (ask), not_found (say so)
-- [ ] Messy case "Maggi 12 wala box" matches correctly
+- [x] match.py: raw item text to catalogue item_code with confidence
+- [x] Three outcomes work: matched, ambiguous (ask), not_found (say so)
+- [x] Messy case "Maggi 12 wala box" matches correctly
 Exit: matching tests pass on Shreya's catalogue; thresholds recorded in DESIGN.md.
 
 ## PHASE 4: Decide (3 Dec)
 Owner: Sagar (rules from Shreya's data/rules.md)
-- [ ] decide.py implements rules: stock, credit limit, pending invoices
-- [ ] Outputs accept / partial / hold / out_of_stock with a plain-language reason
+- [x] decide.py implements rules: stock, credit limit, pending invoices
+- [x] Outputs accept / partial / hold / out_of_stock with a plain-language reason
 Exit: decide tests pass for accept, partial, hold.
 
 ## PHASE 5: Reply, guard, approval (3 - 4 Dec)
 Owner: Sagar
-- [ ] reply.py writes message in buyer's language
-- [ ] Guard check runs on every message before sending
-- [ ] needs_approval is set whenever money is committed; approval step exists
+- [x] reply.py writes message in buyer's language
+- [x] Guard check runs on every message before sending
+- [x] needs_approval is set whenever money is committed; approval step exists
 Exit: a held order never sends a commitment message; a guarded message is blocked in a test.
 
 ## PHASE 6: Integration + eval (4 - 5 Dec)
 Owner: both
 - [ ] Pipeline runs end to end on all 5 demo cases
-- [ ] Shreya's eval script compares output JSON to expected JSON and prints a score
-- [ ] Failures fixed or documented honestly
+- [x] Shreya's eval script compares output JSON to expected JSON and prints a score
+- [x] Failures fixed or documented honestly
 Exit: eval score recorded in WORKLOG.
 
 ## PHASE 7: UI + demo (5 - 6 Dec)

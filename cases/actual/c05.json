@@ -1,0 +1,32 @@
+{
+  "case_id": "c05",
+  "customer_id": "C001",
+  "input_format": "text",
+  "input_language": "en",
+  "items": [
+    {
+      "raw_text": "Maggi 12 pack wala",
+      "item_code": "MAG-12",
+      "qty": 50.0,
+      "match_confidence": 0.9998503923416138,
+      "match_status": "matched"
+    }
+  ],
+  "decision": "partial",
+  "reason": "Partial stock: MAG-12: 50 requested, 30 in stock, 20 unavailable.",
+  "reply_language": "en",
+  "needs_approval": true,
+  "reply_message": "You requested 50 of Maggi Noodles 12-pack box. We currently have 30 available; 20 is unavailable. The available quantity is pending review and is not confirmed yet.",
+  "guard_passed": true,
+  "order_value": 7200.0,
+  "timings_ms": {
+    "ingest": 1,
+    "guard_in": 991,
+    "extract": 1057,
+    "customer": 0,
+    "match": 830,
+    "decide": 0,
+    "reply": 467,
+    "total": 3416
+  }
+}

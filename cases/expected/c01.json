@@ -2,7 +2,7 @@
   "case_id": "c01",
   "customer_id": "C001",
   "input_format": "text",
-  "input_language": "hinglish",
+  "input_language": "hi-en",
   "items": [
     {
       "raw_text": "2 box Maggi 12 wala",
