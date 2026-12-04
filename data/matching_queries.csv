@@ -1,0 +1,29 @@
+query,correct_item_code,language
+Maggi 12 wala box,MAG-12,hinglish
+मैगी बारह वाला बॉक्स,MAG-12,hi
+Maggi noodles 12-pack carton,MAG-12,en
+Maggi 4 wala,MAG-04,hinglish
+मैगी चार वाला पैक,MAG-04,hi
+Maggi 70 gram single packet,MAG-70,en
+Parle ji 100 gram,PAR-100,hinglish
+पारले जी 250 ग्राम,PAR-250,hi
+Good Day big 200g,BRI-200,en
+Good Day छोटा पैकेट 100 ग्राम,BRI-100,hinglish
+Aashirvaad atta 5 kilo,ATW-05,hinglish
+पिल्सबरी आटा पांच किलो,PAT-05,hi
+Fortune atta 10kg,FOR-10,en
+atta 5 kilo,ask,hinglish
+आटा पाँच किलो,ask,hi
+5 kg flour bag,ask,en
+Tata namak ek kilo,TAT-01,hinglish
+आशीर्वाद नमक 1 किलो,AAN-01,hi
+Fortune sunflower oil 1 litre,FOR-01,en
+Fortune tel 5 litre tin,FOR-05,hinglish
+Coke chhota bottle,COL-250,hinglish
+कोका कोला 750 मिलीलीटर,COL-750,hi
+Pepsi 250 ml bottle,PEP-250,en
+Red Label chai 250 gram,RED-250,hinglish
+ताज महल चाय 250 ग्राम,TAJ-250,hi
+Surf Excel aadha kilo,SUR-500,hinglish
+Tide detergent powder 500g,TID-500,en
+Tata toor dal 1 kilo,DAL-01,hinglish
