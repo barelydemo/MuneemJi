@@ -45,8 +45,8 @@ def test_ingest_text_file_needs_no_network(tmp_path):
 
 def test_guess_language_heuristic():
     assert guess_language("आटा पांच किलो") == "hi"
-    assert guess_language("Bhaiya 2 box मैगी") == "hi"
-    assert guess_language("bhaiya do carton maggi") == "en"  # Hinglish in Roman script -> "en" (known limit)
+    assert guess_language("Bhaiya 2 box मैगी") == "hi-en"
+    assert guess_language("bhaiya do carton maggi") == "hi-en"
 
 
 def test_retry_retries_transient_errors_then_succeeds():

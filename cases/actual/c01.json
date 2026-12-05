@@ -2,7 +2,7 @@
   "case_id": "c01",
   "customer_id": "C001",
   "input_format": "text",
-  "input_language": "en",
+  "input_language": "hi-en",
   "items": [
     {
       "raw_text": "Maggi 12 wala",
@@ -21,19 +21,19 @@
   ],
   "decision": "accept",
   "reason": "All 2 item(s) in stock; order value 348 is within C001's available credit; no pending-invoice or payment-history hold.",
-  "reply_language": "en",
+  "reply_language": "hi",
   "needs_approval": true,
-  "reply_message": "We've received your order. It has been sent for review. We'll update you once it has been checked and approved.",
+  "reply_message": "आपका ऑर्डर मिल गया है। इसकी जानकारी जाँच के लिए भेज दी गई है। पुष्टि होने पर हम आपको बताएँगे।",
   "guard_passed": true,
   "order_value": 348.0,
   "timings_ms": {
     "ingest": 0,
-    "guard_in": 1415,
-    "extract": 1608,
+    "guard_in": 1071,
+    "extract": 1579,
     "customer": 0,
-    "match": 4813,
+    "match": 7065,
     "decide": 0,
-    "reply": 479,
-    "total": 8730
+    "reply": 469,
+    "total": 10395
   }
 }

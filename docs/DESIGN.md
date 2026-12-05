@@ -25,11 +25,15 @@ An order arrives in any format, the agent turns it into structured data, matches
 - A pipeline runner and app/UI come later (Phase 6 and 7)
 
 ## API (api/main.py, FastAPI, port 8000)
-CORS allows http://localhost:3000 (the Next.js UI in web/).
-- GET /health: returns {"status": "ok"}
-- POST /process: multipart form with customer_id (required), file (optional), text (optional). Returns 501 for now; will return an agent.schema.CaseResult.
-- POST /approve/{case_id}: human approval of a case. Returns 501 for now.
-- GET /cases: list of processed cases. Returns [] for now.
+CORS allows http://localhost:3000 only (the Next.js UI in web/). Errors are JSON {"error": "..."} (no stack traces). No auth (local demo). Endpoints are sync and have no timeout: a cold OCR call can take ~140 s.
+- GET /health: {"status": "ok"}
+- GET /customers: [{customer_id, name}] only (no credit or payment data), for the UI's customer select.
+- POST /process: multipart; exactly one of file (txt, pdf, png/jpg/jpeg, mp4/ogg/wav; max 20 MB) or text (saved as order.txt); optional customer_id (the sender; must exist in data/customers.csv). Saves the upload under .cache/uploads/<id>/, case_id = live-<8 hex>, runs agent.pipeline.process_case, saves .cache/results/<case_id>.json, registers the approval. Returns the CONTRACT result + approval_status + items[].name.
+- POST /demo/{case_id}: c01..c05 from cases/inputs/ (sender from cases/senders.json); same response; 404 if the input is missing.
+- GET /cases: [{case_id, decision, customer_id, approval_status}] from cases/actual/*.json and .cache/results/*.json (an API result wins over the run_cases.py file).
+- GET /cases/{case_id}: full result + approval_status; 404 if unknown.
+- POST /approve/{case_id} (JSON body {"approver": "sagar"} optional): pending -> approved, commits once to .cache/committed_orders.jsonl; returns {case_id, status, committed_order}. 409 with the reason if the state machine refuses (already approved/rejected, or hold/ask/out_of_stock); 404 if not registered.
+- POST /reject/{case_id} (JSON body {"approver", "note"} optional): pending -> rejected; 409 / 404 as above.
 
 ## Match outcomes
 - matched: confidence at or above the high threshold, safe to use

@@ -91,7 +91,7 @@ def test_accept_happy_path(order_file):
     assert [(i["item_code"], i["qty"], i["match_status"]) for i in r["items"]] == [
         ("MAG-12", 2, "matched"), ("COL-250", 3, "matched")]
     assert all(0 <= i["match_confidence"] <= 1 for i in r["items"])
-    assert r["input_format"] == "text" and r["input_language"] == "en" and r["reply_language"] == "en"
+    assert r["input_format"] == "text" and r["input_language"] == "hi-en" and r["reply_language"] == "hi"
     assert r["reply_message"] and r["order_value"] == 348
     assert {"ingest", "guard_in", "extract", "customer", "match", "decide", "reply", "total"} <= set(r["timings_ms"])
 
@@ -166,10 +166,10 @@ def test_unknown_customer_asks_for_shop_name(order_file):
     assert "shop name" in r["reply_message"]
 
 
-def test_devanagari_input_gets_hindi_reply(order_file):
+def test_devanagari_order_with_roman_signoff_gets_hindi_reply(order_file):
     f = order_file("मैगी बारह वाला बॉक्स दो - Sharma General Stores")
     r = process_case("c02", f, client=MockSIE(items=[line("मैगी बारह वाला बॉक्स", 2, "box")]))
-    assert r["input_language"] == "hi" and r["reply_language"] == "hi" and r["decision"] == "accept"
+    assert r["input_language"] == "hi-en" and r["reply_language"] == "hi" and r["decision"] == "accept"
 
 
 def test_missing_file_becomes_ask(tmp_path):

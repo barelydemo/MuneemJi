@@ -25,6 +25,17 @@ FORMAT_BY_SUFFIX: dict[str, InputFormat] = {
 }
 MIN_PDF_TEXT_CHARS = 20
 DEVANAGARI = re.compile(r"[ऀ-ॿ]")
+DEVANAGARI_WORD = re.compile(r"[ऀ-ॿ]+")
+LATIN_WORD = re.compile(r"[A-Za-z]{2,}")  # 2+ letters: ignores the 'G' in 'Parle-G'
+HI_MAX_LATIN_SHARE = 0.2  # mostly Devanagari -> "hi"; more Latin words than this -> "hi-en"
+# Romanised Hindi words that are not common English words ('do', 'to', 'me', 'is', 'are', 'so', 'the', 'no',
+# 'in' are deliberately excluded).
+HINGLISH_MARKERS = {
+    "bhaiya", "bhai", "bhejo", "bhej", "bhejna", "bhejiye", "chahiye", "wala", "wali", "wale", "kijiye", "karo",
+    "dijiye", "dena", "hai", "hain", "namaste", "dhanyavaad", "dhanyawad", "shukriya", "kal", "aaj", "abhi",
+    "jaldi", "mujhe", "hum", "aap", "ka", "ki", "ke", "ko", "aur", "baki", "baaki", "nahi", "nahin", "kripya",
+}
+STRONG_HINGLISH_MARKERS = {"bhaiya", "bhai", "namaste", "chahiye", "wala", "wali", "wale"}  # 1 is enough
 
 
 class IngestResult(BaseModel):
@@ -51,11 +62,20 @@ def detect_format(path: Path) -> InputFormat:
 
 
 def guess_language(text: str) -> str:
-    """HEURISTIC: "hi" if the text contains any Devanagari character, otherwise "en".
+    """HEURISTIC language guess: "hi", "hi-en" or "en". Pure, no network.
 
-    Romanised Hindi (Hinglish) is reported as "en" by this heuristic.
+    - Devanagari words present: "hi" if Latin words are at most HI_MAX_LATIN_SHARE of all words, else "hi-en".
+    - Roman script only: "hi-en" if it has 2+ distinct Hinglish marker words or 1 strong marker, else "en".
     """
-    return "hi" if DEVANAGARI.search(text) else "en"
+    dev_words = len(DEVANAGARI_WORD.findall(text))
+    latin_words = [w.lower() for w in LATIN_WORD.findall(text)]
+    if dev_words:
+        share = len(latin_words) / (dev_words + len(latin_words))
+        return "hi" if share <= HI_MAX_LATIN_SHARE else "hi-en"
+    markers = set(latin_words) & HINGLISH_MARKERS
+    if len(markers) >= 2 or markers & STRONG_HINGLISH_MARKERS:
+        return "hi-en"
+    return "en"
 
 
 def read_text_file(path: Path) -> str:
