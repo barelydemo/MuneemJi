@@ -1,38 +1,118 @@
-# MuneemJi
+# Munim
 
-**Workflow:** A distributor's order desk. Today, staff listen to voice notes, squint at handwritten chits and PDFs, check stock and credit by memory or registers, and retype every order by hand.
-**Input:** Messy WhatsApp-style orders: Hinglish and English text, Hindi voice notes, photos of handwritten chits, and PDF purchase orders.
-**Action:** The agent extracts structured order fields, matches items to the catalogue with a confidence score (and asks instead of guessing), applies stock, credit and payment-history rules, replies in the buyer's language after a guard check, and produces a JSON record. Anything that commits money waits for human approval.
-**Proof:** Five demo cases across three input formats and two languages, each compared against hand-written expected JSON by an eval script that reports a score. See docs/DEMO_CASES.md.
+Munim is an AI order desk for Indian distributors. Shopkeepers send orders the way they always have: a Hinglish text, a Hindi voice note, a photo of a handwritten chit, or a PDF purchase order. Munim turns each one into a structured order, matches every item to the distributor's catalogue with a confidence score, and asks the buyer instead of guessing when an item is unclear. It applies stock, credit-limit, pending-invoice and payment-history rules, replies in the buyer's language, runs a guard check on every message before it is sent, and waits for a human to approve anything that commits money.
 
-## What already exists (to fill in before submission)
-- Closest product anywhere in the world: TODO (research task)
-- What MuneemJi handles that it does not: TODO
+Superlinked has permission to republish this project as an example.
+
+## Hackathon
+Infer-a-Thon (Superlinked x GeekRoom), Track 1: Agentic Businesses in India.
+
+## How it works
+The pipeline lives in `agent/pipeline.py` and runs these steps in order:
+1. **Ingest** (`agent/ingest.py`): voice, photo, PDF or text becomes plain text, and the input language (en, hi or hi-en) is guessed with a simple word-based rule.
+2. **Guard (incoming)** (`agent/guard.py`): the incoming text is checked for harmful content; an unsafe message puts the case on hold.
+3. **Extract** (`agent/extract.py`): an LLM on SIE turns the text into typed items (what the buyer wrote, quantity, unit) using a strict JSON schema.
+4. **Customer** (`agent/customer.py`): the buyer is identified from the sender id, or from a customer id or shop name in the message.
+5. **Match** (`agent/match.py`): each item is matched to a catalogue item_code with a confidence; if two items are plausible the result is "ambiguous" (ask), and if nothing is close it is "not_found".
+6. **Decide** (`agent/decide.py`): plain-code rules from `data/rules.md` give accept, partial, hold, ask or out_of_stock, with a plain-language reason.
+7. **Reply + guard** (`agent/reply.py`, `agent/guard.py`): a template reply is filled in the buyer's language, checked against business never-send rules in code, then checked by the guard model; if any check fails, no message is sent.
+8. **Approval** (`agent/approval.py`): accept and partial orders wait as "pending" until a person approves or rejects them; only an approved order is written to the committed-orders file.
+
+Every case produces a JSON record in the format of `docs/CONTRACT.md` plus the reply text.
+
+## Where SIE is used
+Model ids exactly as used in the code (`agent/config.py`, `agent/match.py`, `agent/guard.py`):
+
+| Step | SIE model |
+|---|---|
+| Speech to text (Hindi voice notes) | `openai/whisper-large-v3-turbo` |
+| OCR (handwritten chit photos) | `lightonai/LightOnOCR-3-4B` |
+| Structured extraction (LLM with JSON schema) | `Qwen/Qwen3.8-27B-FP8` |
+| Embeddings for catalogue matching | `BAAI/bge-m3` |
+| Reranker for catalogue matching | `Qwen/Qwen3-Reranker-0.6B` |
+| Guard on incoming and outgoing messages | `Qwen/Qwen3Guard-Gen-4B` |
+
+Plain code (no model): PDF text extraction (pypdf text layer), the language guess, customer lookup, exact alias matching, the pack-size filter and lexical tie-break in matching, all business rules (stock, credit, invoices, payments), reply templates, the business never-send checks, and the approval state machine. No other LLM provider is used by the pipeline.
+
+## Results
+Eval (`python scripts/run_cases.py`, live SIE, 2026-12-06), exactly as printed by `eval/evaluate.py`:
+```
+c01: PASS
+c02: FAIL
+  - actual output file is missing
+c03: FAIL
+  - actual output file is missing
+c04: PASS
+c05: PASS
+========================================
+Total: 3/5
+Score: 60.0%
+```
+c02 (voice) and c03 (photo) fail only because their input files are not yet in `cases/inputs/`; the pipeline did not run on them.
+
+Matching:
+- **Tuning set** (`data/matching_queries.csv`, 31 queries): 31/31 correct, 0 wrong confident matches (`scripts/dev/calibrate_match.py`, live, 2026-12-04). The pack-size and lexical checks were designed while looking at these same 31 rows, and 9 of them are exact copies of catalogue aliases, so this is a tuning number, not general accuracy. Before those checks the same set gave 18/31 at 0 wrong confident matches.
+- **Holdout**: no independent holdout was run (`data/matching_holdout.csv` does not exist).
+
+Latency per step (live runs recorded in `docs/SIE_NOTES.md` and `docs/WORKLOG.md`):
+- End to end: text order 8.3 s on the first case (includes embedding the catalogue once), about 3.3 s for the next text and PDF cases.
+- Incoming guard about 1.0-1.8 s; extraction 1.1-1.8 s; matching 0.75 s per text case (about 4-5 s on the first case for the catalogue embedding); reply + guard about 0.45 s.
+- Voice (8 s Hindi clip): 5.3-9.5 s. OCR of a chit photo: about 5.4 s warm, but about 140 s on a cold start.
 
 ## How to run
-Backend (from the repo root, Python 3.12):
+Backend, from the repo root, Python 3.12:
 ```
-python -m venv .venv            # or: uv venv --python 3.12
+python -m venv .venv
 .venv\Scripts\activate          # Windows  (macOS/Linux: source .venv/bin/activate)
 pip install -r requirements.txt
-copy .env.example .env          # macOS/Linux: cp .env.example .env ; then fill SIE_API_KEY (and GROQ_API_KEY)
+copy .env.example .env          # macOS/Linux: cp .env.example .env
+```
+Fill `SIE_API_KEY` in `.env`. `GROQ_API_KEY` is not needed: the pipeline, API and UI do not use it (only the old comparison script `scripts/smoke/extract_groq.py` reads it).
+
+Run the demo cases and the eval:
+```
+python scripts/run_cases.py     # runs c01..c05, writes cases/actual/, then runs the eval
+python eval/evaluate.py         # eval only, on the existing cases/actual/ files
+python -m pytest                # offline tests (live SIE tests are skipped unless RUN_LIVE=1)
+```
+
+API:
+```
 uvicorn api.main:app --port 8000
 ```
-Run the 5 demo cases and the eval without the UI: `python scripts/run_cases.py`. Offline tests: `python -m pytest`.
 
-Frontend (in web/, Node.js installed):
+Web UI (in `web/`, Node.js installed):
 ```
 cd web
 npm install
-copy .env.example .env.local    # NEXT_PUBLIC_API_URL=http://localhost:8000 (public URL, not a secret)
+copy .env.example .env.local    # NEXT_PUBLIC_API_URL=http://localhost:8000 (a public URL, not a secret)
 npm run dev                     # open http://localhost:3000
 ```
-Never put SIE_API_KEY or GROQ_API_KEY in web/. A photo or voice case can take up to 2 minutes the first time (cold OCR).
+Never put `SIE_API_KEY` in `web/`. A photo or voice case can take up to about 2 minutes the first time (cold OCR).
 
-## Project docs
-- docs/PHASES.md: plan and progress
-- docs/DESIGN.md: how it works
-- docs/CONTRACT.md: data formats shared by the team
-- docs/DEMO_CASES.md: the five demo cases
-- docs/SIE_NOTES.md: what we learned about SIE
-- docs/WORKLOG.md: what has been done, newest last
+## Demo cases
+From `docs/DEMO_CASES.md`. All data is synthetic.
+
+| Case | Format | Language | What it shows |
+|---|---|---|---|
+| c01 | Text, clean order | Hinglish (hi-en) | Accept; reply in Hindi; waits for approval |
+| c02 | Voice note, "Maggi 12 wala box" | Hindi (hi) | Messy match to MAG-12 with confidence shown |
+| c03 | Photo of handwritten chit, "Atta 5kg" (several brands exist) | Hindi (hi) | Ask which brand, do not guess |
+| c04 | PDF purchase order, customer has 3 pending invoices | English (en) | Hold by rule, polite message |
+| c05 | Text, 50 boxes requested, 30 in stock | Hinglish (hi-en) | Partial; says what ships and what does not |
+
+## Limitations and assumptions
+- Sender identity is assumed to come from the WhatsApp number. There is no WhatsApp integration; for the voice demo the sender is set in `cases/senders.json`.
+- All data (catalogue, customers, orders) is synthetic. The voice notes and photos are the team's own.
+- The matching rules and thresholds were calibrated on a small set (31 queries) and have not been tested on an independent holdout.
+- OCR is not deterministic: the same photo can give different spellings on different runs (quantities stayed correct in our tests).
+- PDFs need a text layer. Scanned PDFs have no OCR fallback yet.
+- Each reply uses one language (Hindi for Hindi and Hinglish input, English otherwise).
+- Language detection is a simple word-based rule, not a model.
+- The approval store is a local file (`.cache/approvals.json`) with no login and no locking: a single-user local demo.
+
+## Closest existing products
+TODO (Shreya): closest existing product, what it does, what Munim does differently
+
+## License
+MIT, see [LICENSE](LICENSE).

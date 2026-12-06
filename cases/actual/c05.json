@@ -21,12 +21,12 @@
   "order_value": 7200.0,
   "timings_ms": {
     "ingest": 0,
-    "guard_in": 991,
-    "extract": 1064,
+    "guard_in": 954,
+    "extract": 1143,
     "customer": 0,
-    "match": 853,
+    "match": 752,
     "decide": 0,
-    "reply": 416,
-    "total": 3407
+    "reply": 438,
+    "total": 3313
   }
 }

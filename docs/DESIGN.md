@@ -41,7 +41,12 @@ CORS allows http://localhost:3000 only (the Next.js UI in web/). Errors are JSON
 - not_found: nothing close enough, the agent says so and never picks one
 Match rule: an item is "matched" only if BOTH (1) the top-1 score is at or above the high threshold AND (2) the gap between the top-1 and top-2 scores is at least the minimum gap. If either fails, the item is "ambiguous" and the agent asks the buyer. Below the low threshold it is "not_found".
 Why the gap rule: in the Phase 1 smoke test the look-alike "Maggi 4 pack" scored 0.922 on the reranker for the query "मैंगी बारावाला बॉक्स" (correct item 0.999), so an absolute threshold alone would let a look-alike pass.
-Initial thresholds (PROPOSED, not final): high = 0.85, low = 0.50, minimum gap = TBD. Both the high threshold and the minimum gap are to be calibrated on Shreya's labelled queries in Phase 3. Record the final numbers here.
+Current thresholds (agent/config.py, calibrated 2026-12-04 with scripts/dev/calibrate_match.py on data/matching_queries.csv, 31 rows, 0 wrong confident matches; tuning set only, no independent holdout):
+- TOP_MIN = 0.95: the reranker top-1 score must reach this, else not_found. Items scoring at least TOP_MIN are "plausible".
+- GAP_MIN = 0.2: reranker top-1 minus top-2 (among pack-size survivors) needed to match without a tie-break.
+- LEX_GAP = 0.25: lexical tie-break margin; the winner's brand/product-word coverage must beat the runner-up by this much (winner must be in the reranker top-2).
+- COS_GAP = 9.0: bge-m3 cosine tie-break margin; 9.0 means OFF (no calibration row needed it).
+Order of steps (agent/match.py): exact alias hit (no SIE) -> bge-m3 shortlist -> reranker; then (1) rerank threshold TOP_MIN (else not_found), (2) pack-size filter on plausible items (keep items containing all pack numbers from the query; one survivor = matched), (3) reranker gap GAP_MIN among survivors, (4) lexical tie-break LEX_GAP, (5) cosine tie-break COS_GAP (off); if none decides, ambiguous and the agent asks with the survivors as candidates.
 
 ## Decision logic (rules come from data/rules.md written by Shreya)
 1. If the customer is over the credit limit or has too many pending invoices: HOLD.

@@ -28,12 +28,12 @@
   "order_value": 348.0,
   "timings_ms": {
     "ingest": 0,
-    "guard_in": 1071,
-    "extract": 1579,
+    "guard_in": 1752,
+    "extract": 1686,
     "customer": 0,
-    "match": 7065,
+    "match": 4237,
     "decide": 0,
-    "reply": 469,
-    "total": 10395
+    "reply": 464,
+    "total": 8329
   }
 }

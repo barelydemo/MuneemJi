@@ -2,7 +2,7 @@
 
 Team: Sagar (code), Shreya (data, cases, rules, eval script, README research).
 Dates: Day 1 = 30 Nov. Deadline = 7 Dec.
-Current phase: PHASE 2
+Current phase: PHASE 8
 
 Rule: do not start a phase until the previous phase's exit criteria are ticked.
 
@@ -70,3 +70,12 @@ Owner: both
 - [ ] No new features. Bug fixes only.
 - [ ] README complete (closest existing product, run instructions)
 - [ ] Submitted before the deadline
+
+## Open boxes (checked 2026-12-06 by Claude)
+- PHASE 0 contract agreed / Shreya tasks / key in .env: not verifiable from the repo; Sagar and Shreya tick.
+- PHASE 2 extract.py: the box names date and amount; neither is extracted (scope decision pending).
+- PHASE 6 end to end on all 5 cases: c02 voice and c03 photo inputs are missing from cases/inputs/ (eval 3/5).
+- PHASE 7 Simple UI: built and compiled, not yet clicked through in a browser.
+- PHASE 7 Demo script: docs/DEMO_SCRIPT.md drafted by Claude; c02 and c03 parts not yet run; Shreya reviews.
+- PHASE 8 README complete: closest existing product section is still TODO (Shreya).
+- PHASE 8 No new features / Submitted: in progress.
