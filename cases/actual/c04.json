@@ -27,13 +27,13 @@
   "guard_passed": true,
   "order_value": 240.0,
   "timings_ms": {
-    "ingest": 13,
-    "guard_in": 1004,
-    "extract": 1761,
+    "ingest": 45,
+    "guard_in": 970,
+    "extract": 1752,
     "customer": 0,
-    "match": 7,
+    "match": 12,
     "decide": 0,
-    "reply": 456,
-    "total": 3264
+    "reply": 488,
+    "total": 3641
   }
 }

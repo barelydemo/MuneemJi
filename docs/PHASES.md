@@ -74,8 +74,8 @@ Owner: both
 ## Open boxes (checked 2026-12-06 by Claude)
 - PHASE 0 contract agreed / Shreya tasks / key in .env: not verifiable from the repo; Sagar and Shreya tick.
 - PHASE 2 extract.py: the box names date and amount; neither is extracted (scope decision pending).
-- PHASE 6 end to end on all 5 cases: c02 voice and c03 photo inputs are missing from cases/inputs/ (eval 3/5).
+- PHASE 6 end to end on all 5 cases: all 5 run (2026-12-07), but c02 (Whisper misheard) and c03 (OCR unreadable) fail; eval 3/5.
 - PHASE 7 Simple UI: built and compiled, not yet clicked through in a browser.
 - PHASE 7 Demo script: docs/DEMO_SCRIPT.md drafted by Claude; c02 and c03 parts not yet run; Shreya reviews.
-- PHASE 8 README complete: closest existing product section filled in 2026-12-07 (Bizom; Shreya to review). Not ticked yet: the Results section still says c02/c03 inputs and data/matching_holdout.csv are missing; they now exist but have not been run.
+- PHASE 8 README complete: closest existing product section filled in 2026-12-07 (Bizom; Shreya to review). Results updated 2026-12-07 with the live run (eval 3/5; c02/c03 fail on speech/OCR reading) and the holdout (12/15). Sagar/Shreya review and tick.
 - PHASE 8 No new features / Submitted: in progress.

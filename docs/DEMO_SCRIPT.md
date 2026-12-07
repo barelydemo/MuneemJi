@@ -1,6 +1,6 @@
 # Demo script (about 3 minutes)
 
-Behaviour below for c01, c04 and c05 is copied from the live run of `python scripts/run_cases.py` on 2026-12-06 (eval 3/5). **c02 and c03 have NOT been run end to end yet** because their input files are missing from `cases/inputs/`; their lines show the expected behaviour from `cases/expected/` and must be checked in a rehearsal before the demo.
+Behaviour below for c01, c04 and c05 is copied from the live run of `python scripts/run_cases.py` on 2026-12-06 (eval 3/5). **c02 and c03 were run live on 2026-12-07 and both FAILED**: Whisper heard c02 as 'मैं आगी बारा वाला बक्सा दे दे।' (guard 'Controversial', case held), and the OCR read the c03 chit as '-311C1 S 19mm1' (no items, English ask). Their lines below show the EXPECTED behaviour from `cases/expected/`, not what happens today. Re-record c02 / re-shoot c03 and re-run, or skip them in the live demo and show the failure honestly.
 
 ## Before the demo
 - Start the API: `uvicorn api.main:app --port 8000`. Start the UI: `cd web` then `npm run dev`, and open http://localhost:3000.

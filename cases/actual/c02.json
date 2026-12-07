@@ -1,0 +1,19 @@
+{
+  "case_id": "c02",
+  "customer_id": null,
+  "input_format": "voice",
+  "input_language": "hi",
+  "items": [],
+  "decision": "hold",
+  "reason": "message failed safety check",
+  "reply_language": "hi",
+  "needs_approval": false,
+  "reply_message": null,
+  "guard_passed": false,
+  "order_value": null,
+  "timings_ms": {
+    "ingest": 2637,
+    "guard_in": 429,
+    "total": 3394
+  }
+}

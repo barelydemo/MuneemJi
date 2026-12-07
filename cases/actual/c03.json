@@ -1,0 +1,24 @@
+{
+  "case_id": "c03",
+  "customer_id": "C001",
+  "input_format": "photo",
+  "input_language": "en",
+  "items": [],
+  "decision": "ask",
+  "reason": "Need clarification: no order items were found.",
+  "reply_language": "en",
+  "needs_approval": false,
+  "reply_message": "We could not identify one or more items in your order. Could you please share the exact product name and pack size?",
+  "guard_passed": true,
+  "order_value": null,
+  "timings_ms": {
+    "ingest": 6732,
+    "guard_in": 579,
+    "extract": 657,
+    "customer": 0,
+    "match": 0,
+    "decide": 0,
+    "reply": 2133,
+    "total": 10845
+  }
+}
