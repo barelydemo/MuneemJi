@@ -215,3 +215,10 @@ Entry format:
 - Result: scripts/run_cases.py live: c01 PASS, c02 FAIL (missing), c03 FAIL (missing), c04 PASS, c05 PASS, "Total: 3/5", "Score: 60.0%". Holdout not run (data/matching_holdout.csv missing). Offline pytest "220 passed, 14 skipped, 1 warning". Secret scan: only mentions of the word and one fake test string; no real key found outside the excluded env files.
 - Issues: c02/c03 inputs missing; README closest-product TODO; web/.env.local not checked (not read); c03 expected customer C001 but no sender entry for c03; CONTRACT example hold with needs_approval true differs from rules; existing requirements lines unpinned.
 - Next: Sagar/Shreya add c02/c03 inputs and rerun run_cases.py; Shreya fills closest products; browser click-through of the UI; rehearse the demo; submit.
+
+## 2026-12-07 | Claude | PHASE 8
+- Done: wrote data/matching_holdout.csv (15 new queries: 5 en, 5 hi, 5 hinglish; 11 single items, 2 ask, 2 not_found; none copies a catalogue alias or a matching_queries.csv row; Sagar asked for it). Filled the README "Closest existing products" TODO: Bizom WhatsApp Ordering Bot plus the Bizom x SquadStack.ai voice agent (CXOToday, 25 Nov 2026), with links; only claims checked on those two pages. PHASES Phase 8 note updated.
+- Files: data/matching_holdout.csv, README.md, docs/PHASES.md, docs/WORKLOG.md
+- Result: holdout CSV parses with 15 rows (python csv check). holdout_match.py NOT run (needs a live SIE call). run_cases.py NOT rerun with the new c02/c03 inputs.
+- Issues: web calls to bizom.com and cxotoday.com were made for the comparison (Sagar asked for links). One `git status` was run by mistake, against AGENTS.md; nothing was changed. README Results section is now stale (holdout and c02/c03 lines).
+- Next: run scripts/dev/holdout_match.py and scripts/run_cases.py, then update README Results; Shreya reviews the closest-product text.

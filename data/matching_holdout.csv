@@ -1,0 +1,16 @@
+query,correct_item_code,language
+Maggi ka bada dabba 12 packet wala,MAG-12,hinglish
+Raghu Gold refined tel ek litre,RGL-01,hinglish
+Amul taaza doodh 200 ml packet,AMU-200,hinglish
+Lux nahane ka sabun 100 gram,LUX-100,hinglish
+Fortune ka tel,ask,hinglish
+मैगी का एक पैकेट 70 ग्राम,MAG-70,hi
+पिल्सबरी का 5 किलो आटा,PAT-05,hi
+लिम्का की छोटी बोतल,LIM-250,hi
+डेटॉल साबुन 500 ग्राम वाला पैक,DET-500,hi
+अमूल मक्खन 100 ग्राम,not_found,hi
+Britannia Good Day biscuits 100 gram pack,BRI-100,en
+Sundrop peanut butter 100 gram jar,SUN-100,en
+Kurkure masala munch 100g packet,KUR-100,en
+Coca Cola bottle,ask,en
+Cadbury Dairy Milk chocolate 50g,not_found,en

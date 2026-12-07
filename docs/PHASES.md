@@ -77,5 +77,5 @@ Owner: both
 - PHASE 6 end to end on all 5 cases: c02 voice and c03 photo inputs are missing from cases/inputs/ (eval 3/5).
 - PHASE 7 Simple UI: built and compiled, not yet clicked through in a browser.
 - PHASE 7 Demo script: docs/DEMO_SCRIPT.md drafted by Claude; c02 and c03 parts not yet run; Shreya reviews.
-- PHASE 8 README complete: closest existing product section is still TODO (Shreya).
+- PHASE 8 README complete: closest existing product section filled in 2026-12-07 (Bizom; Shreya to review). Not ticked yet: the Results section still says c02/c03 inputs and data/matching_holdout.csv are missing; they now exist but have not been run.
 - PHASE 8 No new features / Submitted: in progress.

@@ -112,7 +112,10 @@ From `docs/DEMO_CASES.md`. All data is synthetic.
 - The approval store is a local file (`.cache/approvals.json`) with no login and no locking: a single-user local demo.
 
 ## Closest existing products
-TODO (Shreya): closest existing product, what it does, what Munim does differently
+The closest product we found is **Bizom**, an Indian retail-distribution platform. Its WhatsApp Ordering Bot lets retailers place B2B orders over WhatsApp 24/7 and is integrated with Bizom's SFA and DMS ([bizom.com/whatsapp-bot](https://bizom.com/whatsapp-bot/)).
+In November 2026 Bizom announced a voice AI agent with SquadStack.ai. On phone calls it takes kirana orders in Hinglish, resolves aliases like "35 rupees wala", builds a structured cart and writes the order back into Bizom. WhatsApp voice-note ordering is listed as a planned addition ([CXOToday, 25 Nov 2026](https://cxotoday.com/media-coverage/bizom-partners-with-squadstack-ai-to-bring-voice-ai-ordering-to-indias-kirana-stores/)).
+Munim takes orders in the form the shopkeeper already sends: a free-text message, a Hindi voice note, a photo of a handwritten chit, or a PDF purchase order. Before anything is committed, it checks stock, credit limit, pending invoices and payment history, guard-checks every reply, and waits for a person to approve the order.
+Neither Bizom page mentions photo or PDF orders, credit or invoice checks, or a human approval step. Bizom is a production product; Munim is a hackathon prototype.
 
 ## License
 MIT, see [LICENSE](LICENSE).
